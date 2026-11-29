@@ -11,8 +11,8 @@ which ${BINARY} >/dev/null || MISSING="yes"
 
 if [ "${MISSING}" = "yes" ]; then
   xterm -T AptGetUpdate -g 100x30 -e sudo apt-get update
-  # 7zip-rar: 7-Zip's RAR codec (from multiverse, which Ubuntu's images enable); Xarchiver opens .rar archives
-  # through 7-Zip
+  # 7zip-rar: 7-Zip's RAR codec (from multiverse, which Ubuntu's images enable);
+  # Xarchiver opens .rar archives through 7-Zip
   xterm -T AptGetInstall -g 100x30 -e sudo apt-get install -y ${BINARY} 7zip-rar
 fi
 
