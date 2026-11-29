@@ -6,10 +6,13 @@ BINARY="engrampa"
 # Most of the menu's apps aren't in the image, so this launcher installs its app when it's missing
 MISSING="no"
 which ${BINARY} >/dev/null || MISSING="yes"
+# unar counts too, since another install can bring Engrampa without it
+which unar >/dev/null || MISSING="yes"
 
 if [ "${MISSING}" = "yes" ]; then
   xterm -T AptGetUpdate -g 100x30 -e sudo apt-get update
-  xterm -T AptGetInstall -g 100x30 -e sudo apt-get install -y ${BINARY}
+  # unar: Engrampa opens .rar archives only through it (it doesn't use 7-Zip's RAR codec, 7zip-rar)
+  xterm -T AptGetInstall -g 100x30 -e sudo apt-get install -y ${BINARY} unar
 fi
 
 # Check again, rather than trust the install: xterm returns 0 whatever its command did
