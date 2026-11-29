@@ -326,5 +326,8 @@ Calculators:
 Passwords:
 * [keepassxc](https://keepassxc.org/)
 
+Customization:
+* [menulibre](https://github.com/bluesabre/menulibre)
+
 Misc:
 * [veracrypt](https://veracrypt.fr/), [gtkstresstesting (FP)](https://gitlab.com/leinardi/gst)
