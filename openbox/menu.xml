@@ -151,6 +151,7 @@
 <!-- The archive managers, at the top level next to File Managers; each script installs its app on first use, with the archivers it recommends -->
 <menu id="apps-archives-menu" label="Archive Managers">
 	<item label="Ark"><action name="Execute"><command>/app/scripts/ark.sh</command></action></item>
+	<item label="Arqiver"><action name="Execute"><command>/app/scripts/arqiver.sh</command></action></item>
 	<item label="Engrampa"><action name="Execute"><command>/app/scripts/engrampa.sh</command></action></item>
 	<item label="File Roller"><action name="Execute"><command>/app/scripts/file-roller.sh</command></action></item>
 	<item label="Xarchiver"><action name="Execute"><command>/app/scripts/xarchiver.sh</command></action></item>

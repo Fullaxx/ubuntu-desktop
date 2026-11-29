@@ -306,7 +306,7 @@ File Managers:
 * [4pane](http://www.4pane.co.uk/), [caja](https://github.com/mate-desktop/caja), [doublecommander](https://doublecmd.sourceforge.io/), [krusader](https://krusader.org/), [nemo](https://github.com/linuxmint/nemo), [pcmanfm](https://wiki.lxde.org/en/PCManFM), [spacefm](https://ignorantguru.github.io/spacefm/), [thunar](https://docs.xfce.org/xfce/thunar/start), [xfe](http://roland65.free.fr/xfe/), [worker](http://www.boomerangsworld.de/cms/worker/)
 
 Archive Managers:
-* [ark](https://apps.kde.org/ark/), [engrampa](https://github.com/mate-desktop/engrampa), [file-roller](https://gitlab.gnome.org/GNOME/file-roller), [xarchiver](https://github.com/ib/xarchiver)
+* [ark](https://apps.kde.org/ark/), [arqiver](https://github.com/tsujan/Arqiver), [engrampa](https://github.com/mate-desktop/engrampa), [file-roller](https://gitlab.gnome.org/GNOME/file-roller), [xarchiver](https://github.com/ib/xarchiver)
 
 Games:
 * [Steam](https://store.steampowered.com/)
