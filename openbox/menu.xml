@@ -148,6 +148,11 @@
 	<item label="Worker"><action name="Execute"><command>/app/scripts/worker.sh</command></action></item>
 </menu>
 
+<!-- The archive managers, at the top level next to File Managers; each script installs its app on first use, with the archivers it recommends -->
+<menu id="apps-archives-menu" label="Archive Managers">
+	<item label="Engrampa"><action name="Execute"><command>/app/scripts/engrampa.sh</command></action></item>
+</menu>
+
 <menu id="apps-av-menu" label="AV">
 	<item label="guvcview"><action name="Execute"><command>/app/scripts/guvcview.sh</command></action></item>
 	<item label="kdenlive"><action name="Execute"><command>/app/scripts/kdenlive.sh</command></action></item>
@@ -176,15 +181,10 @@
 	<item label="KeePassXC"><action name="Execute"><command>/app/scripts/keepassxc.sh</command></action></item>
 </menu>
 
-<menu id="apps-utilities-archives-menu" label="Archive Managers">
-	<item label="Engrampa"><action name="Execute"><command>/app/scripts/engrampa.sh</command></action></item>
-</menu>
-
 <menu id="apps-utilities-menu" label="Utilities">
 	<!-- Grouped by what they provide -->
 	<menu id="apps-utilities-calculators-menu"/>
 	<menu id="apps-utilities-passwords-menu"/>
-	<menu id="apps-utilities-archives-menu"/>
 </menu>
 
 <menu id="apps-misc-menu" label="Misc">
@@ -206,6 +206,7 @@
 	<menu id="apps-editors-menu"/>
 	<menu id="apps-network-menu"/>
 	<menu id="apps-fileman-menu"/>
+	<menu id="apps-archives-menu"/>
 	<menu id="apps-games-menu"/>
 	<menu id="apps-music-menu"/>
 	<menu id="apps-graphics-menu"/>
