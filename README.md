@@ -276,6 +276,9 @@ Network Tools:
 File Managers:
 * [4pane](http://www.4pane.co.uk/), [caja](https://github.com/mate-desktop/caja), [doublecommander](https://doublecmd.sourceforge.io/), [krusader](https://krusader.org/), [nemo](https://github.com/linuxmint/nemo), [pcmanfm](https://wiki.lxde.org/en/PCManFM), [spacefm](https://ignorantguru.github.io/spacefm/), [thunar](https://docs.xfce.org/xfce/thunar/start), [xfe](http://roland65.free.fr/xfe/), [worker](http://www.boomerangsworld.de/cms/worker/)
 
+Archive Managers:
+* [engrampa](https://github.com/mate-desktop/engrampa)
+
 Games:
 * [Steam](https://store.steampowered.com/)
 
@@ -293,9 +296,6 @@ Calculators:
 
 Passwords:
 * [keepassxc](https://keepassxc.org/)
-
-Archive Managers:
-* [engrampa](https://github.com/mate-desktop/engrampa)
 
 Reverse Engineering:
 * [cutter (AI)](https://github.com/radareorg/cutter), [packet sender (AI)](https://github.com/dannagle/PacketSender), [ngrev (AI)](https://github.com/mgechev/ngrev)
