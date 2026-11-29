@@ -9,8 +9,8 @@ which ${BINARY} >/dev/null || MISSING="yes"
 
 if [ "${MISSING}" = "yes" ]; then
   xterm -T AptGetUpdate -g 100x30 -e sudo apt-get update
-  # Ark opens .rar archives without 7-Zip's RAR codec (it has unar, one of its Recommends, and libarchive), so it
-  # needs no extra package
+  # Ark opens .rar archives without 7-Zip's RAR codec (it has unar, one of its Recommends, and libarchive),
+  # so it needs no extra package
   xterm -T AptGetInstall -g 100x30 -e sudo apt-get install -y ${BINARY}
 fi
 
