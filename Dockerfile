@@ -43,6 +43,7 @@ RUN apt-get update && \
       tigervnc-standalone-server \
       tigervnc-tools \
       tzdata \
+      unzip \
       wget \
       x11-utils \
       x11-xserver-utils \
