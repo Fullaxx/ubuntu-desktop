@@ -297,6 +297,9 @@ Calculators:
 Passwords:
 * [keepassxc](https://keepassxc.org/)
 
+Customization:
+* [menulibre](https://github.com/bluesabre/menulibre)
+
 Reverse Engineering:
 * [cutter (AI)](https://github.com/radareorg/cutter), [packet sender (AI)](https://github.com/dannagle/PacketSender), [ngrev (AI)](https://github.com/mgechev/ngrev)
 
