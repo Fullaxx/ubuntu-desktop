@@ -25,6 +25,10 @@ if [ "${WINDOWMANAGER}" == "openbox" ]; then
   if [ ! -f ${HOME}/.config/fbpanel/default ]; then
     install -m 0644 /usr/share/fbpanel/config/default ${HOME}/.config/fbpanel/default
   fi
+  # Without a settings daemon, GTK 2 programs (fbpanel among them) take their icon theme from ~/.gtkrc-2.0;
+  # the Openbox images install gnome-icon-theme for fbpanel's icons.
+  # Xfce needs no such file: its settings daemon names the theme over XSETTINGS,
+  # which GTK 2 prefers to ~/.gtkrc-2.0
   if [ ! -f ${HOME}/.gtkrc-2.0 ]; then
     echo 'gtk-icon-theme-name = "gnome"' >${HOME}/.gtkrc-2.0
   fi
