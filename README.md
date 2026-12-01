@@ -282,7 +282,7 @@ Office:
 * [libreoffice](https://www.libreoffice.org/)
 
 Editors:
-* [gedit](https://wiki.gnome.org/Apps/Gedit), gvim, [medit](http://mooedit.sourceforge.net/), [bluefish](http://bluefish.openoffice.nl/), [geany](https://www.geany.org/), [thonny](https://thonny.org/), [SublimeText](https://www.sublimetext.com/), [vscode](https://github.com/microsoft/vscode), [netbeans](https://netbeans.org/), [CherryTree](https://www.giuspen.com/cherrytree/), xfw
+* [gedit](https://wiki.gnome.org/Apps/Gedit), gvim, [medit](http://mooedit.sourceforge.net/), [bluefish](http://bluefish.openoffice.nl/), [geany](https://www.geany.org/), [notepadqq](https://notepadqq.com/), [thonny](https://thonny.org/), [SublimeText](https://www.sublimetext.com/), [vscode](https://github.com/microsoft/vscode), [netbeans](https://netbeans.org/), [CherryTree](https://www.giuspen.com/cherrytree/), xfw
 
 Browsers:
 * [firefox](https://www.mozilla.org/en-US/firefox/), [chromium](https://www.chromium.org/), [chrome](https://www.google.com/chrome/), [edge](https://www.microsoft.com/en-us/edge/download), [vivaldi](https://vivaldi.com/), [brave](https://brave.com/), [opera](https://www.opera.com/), [tor browser](https://www.torproject.org/), [zen browser](https://zen-browser.app/), [Pale Moon](https://www.palemoon.org/)
