@@ -24,8 +24,9 @@ fi
 # already running it shows that window (plain guake would toggle it, hiding an open window)
 MISSING="no"
 which ${BINARY} >/dev/null || MISSING="yes"
-if [ "${MISSING}" = "no" ]; then
-  exec ${BINARY} --show
-else
+if [ "${MISSING}" = "yes" ]; then
   xmessage "${BINARY} not found!" &
+  exit 1
 fi
+
+exec ${BINARY} --show
