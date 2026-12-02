@@ -7,8 +7,9 @@ if [ ! -x ${BINARY} ]; then
 fi
 
 # If the app isn't there (its install failed), say so instead of nothing happening
-if [ -x ${BINARY} ]; then
-  ${BINARY} >>/opt/biglybt/biglybt.log 2>&1 &
-else
+if [ ! -x ${BINARY} ]; then
   xmessage "${BINARY} not found!" &
+  exit 1
 fi
+
+${BINARY} >>/opt/biglybt/biglybt.log 2>&1 &
