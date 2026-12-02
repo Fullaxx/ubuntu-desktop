@@ -19,8 +19,9 @@ fi
 # If the app isn't there (its install failed), say so instead of nothing happening
 MISSING="no"
 which ${BINARY} >/dev/null || MISSING="yes"
-if [ "${MISSING}" = "no" ]; then
-  ${BINARY} version | xmessage -file -
-else
+if [ "${MISSING}" = "yes" ]; then
   xmessage "${BINARY} not found!" &
+  exit 1
 fi
+
+${BINARY} version | xmessage -file -

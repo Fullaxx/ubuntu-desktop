@@ -30,15 +30,16 @@ fi
 # exec turns this script into the app, so no shell is left waiting for it to close
 MISSING="no"
 which ${BINARY} >/dev/null || MISSING="yes"
-if [ "${MISSING}" = "no" ]; then
-  # As root (the images' default desktop) Notepadqq quits unless given --allow-root,
-  # and its editor, a Qt WebEngine (Chromium) page, won't start with Chromium's sandbox on:
-  # "Running as root without --no-sandbox is not supported". A user desktop needs neither
-  if [ "$(id -u)" = "0" ]; then
-    export QTWEBENGINE_DISABLE_SANDBOX=1
-    exec ${BINARY} --allow-root
-  fi
-  exec ${BINARY}
-else
+if [ "${MISSING}" = "yes" ]; then
   xmessage "${BINARY} not found!" &
+  exit 1
 fi
+
+# As root (the images' default desktop) Notepadqq quits unless given --allow-root,
+# and its editor, a Qt WebEngine (Chromium) page, won't start with Chromium's sandbox on:
+# "Running as root without --no-sandbox is not supported". A user desktop needs neither
+if [ "$(id -u)" = "0" ]; then
+  export QTWEBENGINE_DISABLE_SANDBOX=1
+  exec ${BINARY} --allow-root
+fi
+exec ${BINARY}

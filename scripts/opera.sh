@@ -15,8 +15,9 @@ fi
 # exec turns this script into the app, so no shell is left waiting for it to close
 MISSING="no"
 which ${BINARY} >/dev/null || MISSING="yes"
-if [ "${MISSING}" = "no" ]; then
-  exec ${BINARY} --no-sandbox --disable-gpu
-else
+if [ "${MISSING}" = "yes" ]; then
   xmessage "${BINARY} not found!" &
+  exit 1
 fi
+
+exec ${BINARY} --no-sandbox --disable-gpu
