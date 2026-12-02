@@ -17,15 +17,16 @@ fi
 # exec turns this script into the app, so no shell is left waiting for it to close
 MISSING="no"
 which ${BINARY} >/dev/null || MISSING="yes"
-if [ "${MISSING}" = "no" ]; then
-  # gftp starts its GTK client if it's there (24.04), and its text client otherwise (26.04, where Debian
-  # dropped gftp-gtk, bug #967390). The text client has no window of its own, so it runs in an xterm like
-  # PowerShell's: the same colors and TrueType monospace font, titled gFTP
-  if which gftp-gtk >/dev/null; then
-    exec ${BINARY}
-  else
-    exec xterm -T gFTP -g 100x30 -bg '#012456' -fg '#CCCCCC' -cr '#FFFFFF' -fa Monospace -fs 11 -e gftp-text
-  fi
-else
+if [ "${MISSING}" = "yes" ]; then
   xmessage "${BINARY} not found!" &
+  exit 1
+fi
+
+# gftp starts its GTK client if it's there (24.04), and its text client otherwise (26.04, where Debian
+# dropped gftp-gtk, bug #967390). The text client has no window of its own, so it runs in an xterm like
+# PowerShell's: the same colors and TrueType monospace font, titled gFTP
+if which gftp-gtk >/dev/null; then
+  exec ${BINARY}
+else
+  exec xterm -T gFTP -g 100x30 -bg '#012456' -fg '#CCCCCC' -cr '#FFFFFF' -fa Monospace -fs 11 -e gftp-text
 fi
