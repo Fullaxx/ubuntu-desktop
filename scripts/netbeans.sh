@@ -24,6 +24,9 @@ if [ "${MISSING}" = "yes" ]; then
     '18.04') SOURCE="ubuntu" ;;
     '20.04') SOURCE="ubuntu" ;;
     '22.04') SOURCE="/app/scripts/install_netbeans.sh" ;;
+    # 24.04 and 26.04 have no netbeans package either, so they take Apache's release, as 22.04 does
+    '24.04') SOURCE="/app/scripts/install_netbeans.sh" ;;
+    '26.04') SOURCE="/app/scripts/install_netbeans.sh" ;;
           *) bailmsg "${BINARY} is not supported in Ubuntu ${OSV}" ;;
   esac
 
@@ -31,7 +34,7 @@ if [ "${MISSING}" = "yes" ]; then
     xterm -T AptGetUpdate -g 100x30 -e sudo apt-get update
     xterm -T AptGetInstall -g 100x30 -e sudo apt-get install -y ${BINARY}
   else
-    xterm -T AptGetUpdate -g 100x30 -e sudo ${SOURCE}
+    xterm -T InstallNetBeans -g 100x30 -e sudo ${SOURCE}
   fi
 fi
 
