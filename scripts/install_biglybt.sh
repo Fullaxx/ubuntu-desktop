@@ -2,13 +2,6 @@
 
 set -e
 
-OSV=`grep VERSION_ID /etc/os-release | cut -d\" -f2`
-case "${OSV}" in
-  '26.04') WEBDRVPKG="webkitgtk-webdriver" ;;
-        *) WEBDRVPKG="webkit2gtk-driver" ;;
-esac
-
-
 BBTJAVAVERS=${BBTJAVAVERS:-25}
 DEBIAN_FRONTEND="noninteractive"
 BBTLOCALINSTALLER="/app/installer/BiglyBT_Installer.sh"
@@ -22,9 +15,11 @@ else
   BBTQUIET="-q"
 fi
 
-# Install java
+# Install java, and WebKitGTK for BiglyBT's browser views:
+# its SWT loads libwebkit2gtk-4.1-0, which has the same name on 24.04 and 26.04
+# (the WebDriver package that used to pull it in is named differently on each)
 apt-get update
-apt-get install -y --no-install-recommends ${OPENJDKPKG} ${WEBDRVPKG}
+apt-get install -y --no-install-recommends ${OPENJDKPKG} libwebkit2gtk-4.1-0
 if grep -q '^assistive_technologies' /etc/java-${BBTJAVAVERS}-openjdk/accessibility.properties; then
   sed -e 's/^assistive_technologies/#assistive_technologies/' -i /etc/java-${BBTJAVAVERS}-openjdk/accessibility.properties
 fi
