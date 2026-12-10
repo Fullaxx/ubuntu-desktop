@@ -18,8 +18,8 @@ MISSING="no"
 which ${BINARY} >/dev/null || MISSING="yes"
 
 if [ "${MISSING}" = "yes" ]; then
-  # Linux Mint's .deb build (Ubuntu's chromium package only installs the snap)
-  xterm -T InstallChromium -g 100x30 -e sudo /app/scripts/install_chromium_mint_deb.sh
+  # Linux Mint's build, from Mint's apt repository (Ubuntu's chromium-browser only installs the snap)
+  xterm -T InstallChromium -g 100x30 -e sudo /app/scripts/install_chromium_mint_repo.sh
 fi
 
 # Check again, rather than trust the install: xterm returns 0 whatever its command did
