@@ -2,6 +2,11 @@
 
 set -e
 
+# The release to install, from the LTS line (7.6 now): a newer one needs only these two lines changed.
+# SHA is the sha256 digest GitHub lists for that release's powershell-lts .deb, also in its release notes
+PSVERS="7.6.11"
+SHA="c57a571e6a72883d7cc17e2f9309350a5e93df5237768438b99845bf317039d6"
+
 bailmsg()
 {
   xmessage "$1" &
@@ -9,9 +14,9 @@ bailmsg()
 }
 
 export DEBIAN_FRONTEND="noninteractive"
-# 7.6 is the current LTS line; SHA is the sha256 digest GitHub lists for this release asset
-URL="https://github.com/PowerShell/PowerShell/releases/download/v7.6.10/powershell-lts_7.6.10-1.deb_amd64.deb"
-SHA="20E9BE2578EC14A092D31DF4B8F5B0DCFA280D3BE277504741974D6F4C762E47"
+# The URL names the LTS package, powershell-lts. A release outside the LTS line (such as 7.7) has only
+# powershell_<version>, so moving to one needs the URL's package name changed too
+URL="https://github.com/PowerShell/PowerShell/releases/download/v${PSVERS}/powershell-lts_${PSVERS}-1.deb_amd64.deb"
 DEB="/tmp/powershell.deb"
 
 wget ${URL} -O ${DEB}
