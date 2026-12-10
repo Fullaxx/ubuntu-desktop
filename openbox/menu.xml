@@ -48,6 +48,7 @@
 	<item label="Tor"><action name="Execute"><command>/app/scripts/torbrowser.sh</command></action></item>
 	<item label="ZenBrowser"><action name="Execute"><command>/app/scripts/zenbrowser.sh</command></action></item>
 	<item label="Pale Moon"><action name="Execute"><command>/app/scripts/palemoon.sh</command></action></item>
+	<item label="Nordstjernen"><action name="Execute"><command>/app/scripts/nordstjernen.sh</command></action></item>
 </menu>
 
 <menu id="apps-network-bittorrent-menu" label="BitTorrent">
