@@ -8,7 +8,7 @@ MISSING="no"
 which ${BINARY} >/dev/null || MISSING="yes"
 
 if [ "${MISSING}" = "yes" ]; then
-  xterm -T InstallEclipsePHP -g 100x30 -e sudo ECLPKG="PHP" /app/scripts/install_eclipse.sh
+  xterm -T InstallEclipsePHP -g 100x30 -e sudo ECLIPSE_PACKAGE="PHP" /app/scripts/install_eclipse.sh
 fi
 
 # Check again, rather than trust the install: xterm returns 0 whatever its command did
