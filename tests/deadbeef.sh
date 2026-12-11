@@ -1,11 +1,7 @@
 #!/bin/bash
+# Download and verify the DeaDBeeF release the installer pins, with the installer's
+# own code, so this test and scripts/install_deadbeef.sh cannot drift apart.
 
 set -e
 
-export DEBIAN_FRONTEND="noninteractive"
-DEADBEEF_VERSION="1.10.3"
-DEADBEEF_TARBALL_URL="https://downloads.sourceforge.net/project/deadbeef/Builds/${DEADBEEF_VERSION}/linux/deadbeef-static_${DEADBEEF_VERSION}-1_x86_64.tar.bz2"
-DEADBEEF_TARBALL="/tmp/deadbeef.tar.bz2"
-
-wget ${DEADBEEF_TARBALL_URL} -O ${DEADBEEF_TARBALL}
-rm ${DEADBEEF_TARBALL}
+exec "$(dirname "$0")/../scripts/install_deadbeef.sh" --verify-only
