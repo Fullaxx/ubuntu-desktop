@@ -291,7 +291,7 @@ BitTorrent:
 * [BiglyBT](https://www.biglybt.com/), [deluge](https://deluge-torrent.org/), [qbittorrent](https://www.qbittorrent.org/), [ktorrent](https://apps.kde.org/ktorrent/), transmission-gtk, [bitstormlite](https://sourceforge.net/projects/bbom/)
 
 Chat:
-* [cinny](https://cinny.in/), [discord](https://discord.com/), [empathy](https://wiki.gnome.org/action/show/Apps/Empathy), [hexchat](https://hexchat.github.io/), [loqui](https://launchpad.net/loqui), [konversation](https://konversation.kde.org/), [kopete](https://kde.org/applications/internet/org.kde.kopete), [kvirc](https://www.kvirc.net/), [pidgin](https://pidgin.im/), [polari](https://wiki.gnome.org/Apps/Polari), qchat, [quassel](https://quassel-irc.org/), ring, [signal](https://signal.org/), [slack](https://slack.com/), [srain](https://srain.silverrainz.me/), [xchat](http://xchat.org/)
+* [cinny](https://cinny.in/), [discord](https://discord.com/), [empathy](https://wiki.gnome.org/action/show/Apps/Empathy), [fluffychat](https://fluffychat.im/), [hexchat](https://hexchat.github.io/), [loqui](https://launchpad.net/loqui), [konversation](https://konversation.kde.org/), [kopete](https://kde.org/applications/internet/org.kde.kopete), [kvirc](https://www.kvirc.net/), [pidgin](https://pidgin.im/), [polari](https://wiki.gnome.org/Apps/Polari), qchat, [quassel](https://quassel-irc.org/), ring, [signal](https://signal.org/), [slack](https://slack.com/), [srain](https://srain.silverrainz.me/), [xchat](http://xchat.org/)
 
 Mail:
 * [claws-mail](https://www.claws-mail.org/), [sylpheed](https://sylpheed.sraoss.jp/en/), [thunderbird](https://www.thunderbird.net/)
