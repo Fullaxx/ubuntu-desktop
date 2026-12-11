@@ -20,10 +20,10 @@ set -euo pipefail
 
 export DEBIAN_FRONTEND="noninteractive"
 
-TORKEYFPR="EF6E286DDA85EA2A4BA7DE684E2C6E8793298290"
+TOR_BROWSER_KEY_FINGERPRINT="EF6E286DDA85EA2A4BA7DE684E2C6E8793298290"
 # torbrowser@torproject.org via WKD: the advanced URL, then the direct one,
 # in the order gpg's own WKD lookup tries them
-TORKEYURLS=(
+TOR_BROWSER_KEY_URLS=(
   "https://openpgpkey.torproject.org/.well-known/openpgpkey/torproject.org/hu/kounek7zrdx745qydx6p59t9mqjpuhdf"
   "https://torproject.org/.well-known/openpgpkey/hu/kounek7zrdx745qydx6p59t9mqjpuhdf"
 )
@@ -49,11 +49,11 @@ elif [ $# -ne 0 ]; then
 fi
 
 case "$(uname -m)" in
-  x86_64)  TORARCH="linux-x86_64" ;;
-  aarch64) TORARCH="linux-aarch64" ;;
+  x86_64)  TOR_BROWSER_PLATFORM="linux-x86_64" ;;
+  aarch64) TOR_BROWSER_PLATFORM="linux-aarch64" ;;
   *)       die "Tor Browser has no Linux build for $(uname -m)" ;;
 esac
-TORFEED="https://aus1.torproject.org/torbrowser/update_3/release/download-${TORARCH}.json"
+TOR_BROWSER_RELEASE_FEED_URL="https://aus1.torproject.org/torbrowser/update_3/release/download-${TOR_BROWSER_PLATFORM}.json"
 
 if [ "${VERIFYONLY}" == "no" ]; then
   # One install at a time: a second click on the menu item must not
@@ -79,25 +79,25 @@ cleanup() {
 trap cleanup EXIT
 
 # Which release
-FEED=$(fetch -sS "${TORFEED}") ||
-  die "could not fetch Tor's release feed ${TORFEED}"
-TORPKG=$(jq -er '.binary | select(type == "string" and startswith("https://"))' <<<"${FEED}") ||
-  die "Tor's release feed ${TORFEED} names no https binary: ${FEED:0:300}"
-TORSIG=$(jq -er '.sig | select(type == "string" and startswith("https://"))' <<<"${FEED}") ||
-  die "Tor's release feed ${TORFEED} names no https signature: ${FEED:0:300}"
-TORVERS=$(jq -r '.version // "unknown"' <<<"${FEED}")
-echo "Tor's release feed names Tor Browser ${TORVERS}: ${TORPKG}"
+FEED=$(fetch -sS "${TOR_BROWSER_RELEASE_FEED_URL}") ||
+  die "could not fetch Tor's release feed ${TOR_BROWSER_RELEASE_FEED_URL}"
+TOR_BROWSER_TARBALL_URL=$(jq -er '.binary | select(type == "string" and startswith("https://"))' <<<"${FEED}") ||
+  die "Tor's release feed ${TOR_BROWSER_RELEASE_FEED_URL} names no https binary: ${FEED:0:300}"
+TOR_BROWSER_SIGNATURE_URL=$(jq -er '.sig | select(type == "string" and startswith("https://"))' <<<"${FEED}") ||
+  die "Tor's release feed ${TOR_BROWSER_RELEASE_FEED_URL} names no https signature: ${FEED:0:300}"
+TOR_BROWSER_VERSION=$(jq -r '.version // "unknown"' <<<"${FEED}")
+echo "Tor's release feed names Tor Browser ${TOR_BROWSER_VERSION}: ${TOR_BROWSER_TARBALL_URL}"
 
 # The key and the signature first: they are small, so a bad one fails before the tarball
-for URL in "${TORKEYURLS[@]}"; do
+for URL in "${TOR_BROWSER_KEY_URLS[@]}"; do
   if fetch -sS -o "${WORK}/tor.keyring" "${URL}"; then
     break
   fi
   rm -f "${WORK}/tor.keyring"
 done
 [ -s "${WORK}/tor.keyring" ] || die "could not fetch Tor Browser's signing key"
-fetch -sS -o "${WORK}/tor.tar.xz.asc" "${TORSIG}" || die "could not fetch ${TORSIG}"
-fetch -o "${WORK}/tor.tar.xz" "${TORPKG}" || die "could not fetch ${TORPKG}"
+fetch -sS -o "${WORK}/tor.tar.xz.asc" "${TOR_BROWSER_SIGNATURE_URL}" || die "could not fetch ${TOR_BROWSER_SIGNATURE_URL}"
+fetch -o "${WORK}/tor.tar.xz" "${TOR_BROWSER_TARBALL_URL}" || die "could not fetch ${TOR_BROWSER_TARBALL_URL}"
 
 # gpgv accepts a signature by ANY key in the keyring, and exits 0 for one made by an
 # expired or revoked key. So also require GOODSIG (absent in those cases), and that
@@ -106,17 +106,17 @@ mkdir -m 0700 "${WORK}/gnupg"
 STATUS=$(gpgv --homedir "${WORK}/gnupg" --keyring "${WORK}/tor.keyring" --status-fd 1 \
   "${WORK}/tor.tar.xz.asc" "${WORK}/tor.tar.xz" 2>"${WORK}/gpgv.log") || {
   cat "${WORK}/gpgv.log" >&2
-  die "gpgv rejected the signature on ${TORPKG}"
+  die "gpgv rejected the signature on ${TOR_BROWSER_TARBALL_URL}"
 }
 if ! grep -q '^\[GNUPG:\] GOODSIG ' <<<"${STATUS}"; then
   cat "${WORK}/gpgv.log" >&2
-  die "no good signature on ${TORPKG}"
+  die "no good signature on ${TOR_BROWSER_TARBALL_URL}"
 fi
 SIGNER=$(awk '$2 == "VALIDSIG" { print $NF }' <<<"${STATUS}" | sort -u)
-if [ "${SIGNER}" != "${TORKEYFPR}" ]; then
-  die "${TORPKG} is signed by ${SIGNER:-an unknown key}, not by Tor Browser's key ${TORKEYFPR}"
+if [ "${SIGNER}" != "${TOR_BROWSER_KEY_FINGERPRINT}" ]; then
+  die "${TOR_BROWSER_TARBALL_URL} is signed by ${SIGNER:-an unknown key}, not by Tor Browser's key ${TOR_BROWSER_KEY_FINGERPRINT}"
 fi
-echo "Good signature on Tor Browser ${TORVERS} by ${TORKEYFPR}"
+echo "Good signature on Tor Browser ${TOR_BROWSER_VERSION} by ${TOR_BROWSER_KEY_FINGERPRINT}"
 
 if [ "${VERIFYONLY}" == "yes" ]; then
   exit 0
@@ -126,15 +126,15 @@ fi
 # leaves a half-installed tree and a re-run never nests one tree inside another
 STAGE=$(mktemp -d "${INSTALLDIR%/*}/.tor-install.XXXXXX")
 tar -xJf "${WORK}/tor.tar.xz" -C "${STAGE}" --strip-components=1
-TBSCRIPT="${STAGE}/Browser/start-tor-browser"
-[ -x "${TBSCRIPT}" ] || die "Tor Browser ${TORVERS} has no Browser/start-tor-browser"
+TOR_BROWSER_START_SCRIPT="${STAGE}/Browser/start-tor-browser"
+[ -x "${TOR_BROWSER_START_SCRIPT}" ] || die "Tor Browser ${TOR_BROWSER_VERSION} has no Browser/start-tor-browser"
 
 # Tweak package: allow running as root (this desktop's default user),
 # and compare the architectures as strings
 # shellcheck disable=SC2016
-sed -e 's/"`id -u`" -eq 0/`false`/g' -i "${TBSCRIPT}"
+sed -e 's/"`id -u`" -eq 0/`false`/g' -i "${TOR_BROWSER_START_SCRIPT}"
 # shellcheck disable=SC2016
-sed -e 's/$SYSARCHITECTURE -ne $TORARCHITECTURE/"$SYSARCHITECTURE" != "$TORARCHITECTURE"/g' -i "${TBSCRIPT}"
+sed -e 's/$SYSARCHITECTURE -ne $TORARCHITECTURE/"$SYSARCHITECTURE" != "$TORARCHITECTURE"/g' -i "${TOR_BROWSER_START_SCRIPT}"
 
 # Tor ships every file root-owned and 0700/0600. Hand the tree to the desktop user
 # (the user who ran it via sudo, otherwise root): it must be able to run it, and Tor Browser
@@ -148,4 +148,4 @@ if [ -e "${INSTALLDIR}" ]; then
 fi
 mv -T "${STAGE}" "${INSTALLDIR}"
 STAGE=""
-echo "Installed Tor Browser ${TORVERS} to ${INSTALLDIR}"
+echo "Installed Tor Browser ${TOR_BROWSER_VERSION} to ${INSTALLDIR}"

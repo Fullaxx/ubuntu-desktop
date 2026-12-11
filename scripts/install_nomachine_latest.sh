@@ -19,7 +19,7 @@ set -euo pipefail
 
 export DEBIAN_FRONTEND="noninteractive"
 
-NXPAGE="https://download.nomachine.com/download/?id=43&platform=linux"
+NOMACHINE_DOWNLOAD_PAGE_URL="https://download.nomachine.com/download/?id=43&platform=linux"
 
 die() {
   echo "ERROR: $*" >&2
@@ -42,22 +42,22 @@ fi
 
 # Which release: the page's <h3> block that holds the amd64 .deb. It must name exactly
 # one package and one MD5, so that a redesigned page fails here, loudly.
-PAGE=$(fetch -sS "${NXPAGE}") || die "could not fetch ${NXPAGE}"
+PAGE=$(fetch -sS "${NOMACHINE_DOWNLOAD_PAGE_URL}") || die "could not fetch ${NOMACHINE_DOWNLOAD_PAGE_URL}"
 BLOCK=$(awk -v RS='<h3' '/_amd64\.deb/ { print; exit }' <<<"${PAGE}")
 mapfile -t URLS < <(grep -o -E 'https://[a-z0-9.-]+\.nomachine\.com/download/[0-9.]+/Linux/nomachine[A-Za-z0-9._-]*_amd64\.deb' <<<"${BLOCK}" | sort -u)
 mapfile -t MD5S < <(grep -o -i -E '\b[0-9a-f]{32}\b' <<<"${BLOCK}" | sort -u)
 if [ "${#URLS[@]}" -ne 1 ]; then
-  die "${NXPAGE} names ${#URLS[@]} amd64 .deb packages, not one: ${URLS[*]}"
+  die "${NOMACHINE_DOWNLOAD_PAGE_URL} names ${#URLS[@]} amd64 .deb packages, not one: ${URLS[*]}"
 fi
 if [ "${#MD5S[@]}" -ne 1 ]; then
-  die "${NXPAGE} gives ${#MD5S[@]} MD5 signatures for ${URLS[0]}, not one: ${MD5S[*]}"
+  die "${NOMACHINE_DOWNLOAD_PAGE_URL} gives ${#MD5S[@]} MD5 signatures for ${URLS[0]}, not one: ${MD5S[*]}"
 fi
 URL="${URLS[0]}"
 MD5="${MD5S[0],,}"
 DEBFILE="${URL##*/}"
-NXVERS="${DEBFILE#*_}"
-NXVERS="${NXVERS%_amd64.deb}"
-echo "NoMachine's download page names NoMachine ${NXVERS}: ${URL}"
+NOMACHINE_VERSION="${DEBFILE#*_}"
+NOMACHINE_VERSION="${NOMACHINE_VERSION%_amd64.deb}"
+echo "NoMachine's download page names NoMachine ${NOMACHINE_VERSION}: ${URL}"
 
 WORK=$(mktemp -d)
 trap 'rm -rf "${WORK}"' EXIT
@@ -67,9 +67,9 @@ fetch -o "${DEB}" "${URL}" || die "could not fetch ${URL}"
 DEBMD5=$(md5sum "${DEB}")
 DEBMD5="${DEBMD5%% *}"
 if [ "${DEBMD5}" != "${MD5}" ]; then
-  die "${DEBFILE} has MD5 ${DEBMD5}, but ${NXPAGE} says ${MD5}"
+  die "${DEBFILE} has MD5 ${DEBMD5}, but ${NOMACHINE_DOWNLOAD_PAGE_URL} says ${MD5}"
 fi
-echo "MD5 OK: NoMachine ${NXVERS} (${MD5})"
+echo "MD5 OK: NoMachine ${NOMACHINE_VERSION} (${MD5})"
 
 if [ "${VERIFYONLY}" == "yes" ]; then
   exit 0
@@ -83,4 +83,4 @@ apt-get install -y cups pavucontrol pamix
 # apt-get (not dpkg -i) resolves the package's dependencies before installing, and fails if it can't
 # (dpkg -i || apt-get install -f removed an uninstallable package and still exited 0)
 apt-get install -y "${DEB}"
-echo "Installed NoMachine ${NXVERS}"
+echo "Installed NoMachine ${NOMACHINE_VERSION}"
