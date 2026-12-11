@@ -6,28 +6,28 @@ if [ -z "$1" ]; then
 fi
 
 # Input Validation
-unset NODEVERS
+unset NODEJS_MAJOR_VERSION
 case "$1" in
-  22) NODEVERS="$1";;
-  21) NODEVERS="$1";;
-  20) NODEVERS="$1";;
-  19) NODEVERS="$1";;
-  18) NODEVERS="$1";;
-  17) NODEVERS="$1";;
-  16) NODEVERS="$1";;
-  15) NODEVERS="$1";;
-  14) NODEVERS="$1";;
-  13) NODEVERS="$1";;
-  12) NODEVERS="$1";;
-  11) NODEVERS="$1";;
-  10) NODEVERS="$1";;
-   9) NODEVERS="$1";;
-   8) NODEVERS="$1";;
-   7) NODEVERS="$1";;
-   6) NODEVERS="$1";;
-   5) NODEVERS="$1";;
-   4) NODEVERS="$1";;
+  22) NODEJS_MAJOR_VERSION="$1";;
+  21) NODEJS_MAJOR_VERSION="$1";;
+  20) NODEJS_MAJOR_VERSION="$1";;
+  19) NODEJS_MAJOR_VERSION="$1";;
+  18) NODEJS_MAJOR_VERSION="$1";;
+  17) NODEJS_MAJOR_VERSION="$1";;
+  16) NODEJS_MAJOR_VERSION="$1";;
+  15) NODEJS_MAJOR_VERSION="$1";;
+  14) NODEJS_MAJOR_VERSION="$1";;
+  13) NODEJS_MAJOR_VERSION="$1";;
+  12) NODEJS_MAJOR_VERSION="$1";;
+  11) NODEJS_MAJOR_VERSION="$1";;
+  10) NODEJS_MAJOR_VERSION="$1";;
+   9) NODEJS_MAJOR_VERSION="$1";;
+   8) NODEJS_MAJOR_VERSION="$1";;
+   7) NODEJS_MAJOR_VERSION="$1";;
+   6) NODEJS_MAJOR_VERSION="$1";;
+   5) NODEJS_MAJOR_VERSION="$1";;
+   4) NODEJS_MAJOR_VERSION="$1";;
    *) >&2 echo "$1: not valid"; exit 2;;
 esac
 
-curl -fsSL https://deb.nodesource.com/setup_${NODEVERS}.x | bash -
+curl -fsSL https://deb.nodesource.com/setup_${NODEJS_MAJOR_VERSION}.x | bash -
