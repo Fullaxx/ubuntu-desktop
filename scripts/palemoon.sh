@@ -7,7 +7,7 @@ MISSING="no"
 which ${BINARY} >/dev/null || MISSING="yes"
 
 if [ "${MISSING}" = "yes" ]; then
-  xterm -T InstallVivaldi -g 100x30 -e sudo /app/scripts/install_palemoon.sh
+  xterm -T InstallPaleMoon -g 100x30 -e sudo /app/scripts/install_palemoon.sh
 fi
 
 # Check again, rather than trust the install: xterm returns 0 whatever its command did
