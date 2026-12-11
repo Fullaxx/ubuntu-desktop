@@ -62,6 +62,7 @@
 
 <menu id="apps-network-chat-menu" label="Chat">
 	<item label="Cinny"><action name="Execute"><command>/app/scripts/cinny.sh</command></action></item>
+	<item label="Commet"><action name="Execute"><command>/app/scripts/commet.sh</command></action></item>
 	<item label="Discord"><action name="Execute"><command>/app/scripts/discord.sh</command></action></item>
 	<item label="Empathy"><action name="Execute"><command>/app/scripts/empathy.sh</command></action></item>
 	<item label="FluffyChat"><action name="Execute"><command>/app/scripts/fluffychat.sh</command></action></item>
