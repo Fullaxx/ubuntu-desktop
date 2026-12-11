@@ -66,6 +66,7 @@
 </menu>
 
 <menu id="apps-network-chat-menu" label="Chat">
+	<item label="Cinny"><action name="Execute"><command>/app/scripts/cinny.sh</command></action></item>
 	<item label="Discord"><action name="Execute"><command>/app/scripts/discord.sh</command></action></item>
 	<item label="Empathy"><action name="Execute"><command>/app/scripts/empathy.sh</command></action></item>
 	<item label="Hexchat"><action name="Execute"><command>/app/scripts/hexchat.sh</command></action></item>
