@@ -170,9 +170,9 @@ Set privileged mode to allow FlatPaks to work properly inside the container
 --privileged
 ```
 
-## Shared Memory Modification (to support Web Browsers)
-Increase the size of shared memory to prevent web browsers from crashing \
-Thanks to [jlesage](https://hub.docker.com/r/jlesage/firefox/#increasing-shared-memory-size)
+## Shared Memory Modification (to support Web Browsers and apps like Discord)
+If web browsers or apps like Discord crash often, increase the size of shared memory \
+How to tell, and why: [SHARED_MEMORY.md](https://github.com/Fullaxx/ubuntu-desktop/blob/master/troubleshooting/SHARED_MEMORY.md)
 ```
 --shm-size 2g
 ```
