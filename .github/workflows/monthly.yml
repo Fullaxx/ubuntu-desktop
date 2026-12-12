@@ -1,6 +1,7 @@
 # Once a month, on the 1st: what changes upstream without a commit here. Tor's release feed
 # and signing key, SourceForge's deadbeef download, Pale Moon's download page, key and
-# signature, and ubuntu:26.04's packages all move on their own schedule.
+# signature, Commet's newest GitHub release, key and signature, and ubuntu:26.04's packages
+# all move on their own schedule.
 # The image is also rebuilt from scratch and republished, so :latest,
 # :26.04 and :resolute pick up 26.04's security updates even when nothing is pushed for months.
 # ci.yml checks nothing before it builds, so this is the only place the downloads are checked:
@@ -39,7 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # gnupg for palemoon.sh: gpg turns Pale Moon's armored key into the binary form gpgv reads
+      # gnupg for palemoon.sh and commet.sh: gpg turns their armored keys into the binary form gpgv reads
       - name: Install dev packages
         run: sudo apt-get update -qq && sudo apt-get install -y curl wget xz-utils gpgv gnupg jq
 
@@ -49,6 +50,7 @@ jobs:
           ./tor.sh
           ./deadbeef.sh
           ./palemoon.sh
+          ./commet.sh
 
   image:
     name: Rebuild, test and publish the image
