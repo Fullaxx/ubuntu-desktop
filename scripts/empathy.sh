@@ -17,6 +17,9 @@ if [ "${MISSING}" = "yes" ]; then
   OSV=`grep VERSION_ID /etc/os-release | cut -d\" -f2`
   case "${OSV}" in
     '24.04') bailmsg "${BINARY} is not supported in Ubuntu ${OSV}" ;;
+    # 26.04's archive has no empathy either,
+    # so it stops here too, before any apt window opens
+    '26.04') bailmsg "${BINARY} is not supported in Ubuntu ${OSV}" ;;
           *) SOURCE="ubuntu" ;;
   esac
 

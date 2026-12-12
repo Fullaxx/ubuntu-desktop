@@ -1,5 +1,11 @@
 #!/bin/bash
 
+bailmsg()
+{
+  xmessage "$1" &
+  exit 1
+}
+
 export DEBIAN_FRONTEND="noninteractive"
 BINARY="kopete"
 
@@ -8,6 +14,13 @@ MISSING="no"
 which ${BINARY} >/dev/null || MISSING="yes"
 
 if [ "${MISSING}" = "yes" ]; then
+  OSV=`grep VERSION_ID /etc/os-release | cut -d\" -f2`
+  # 26.04's archive has no kopete (24.04's has 23.08.5),
+  # so 26.04 stops here, before any apt window opens
+  case "${OSV}" in
+    '26.04') bailmsg "${BINARY} is not supported in Ubuntu ${OSV}" ;;
+  esac
+
   xterm -T AptGetUpdate -g 100x30 -e sudo apt-get update
   xterm -T AptGetInstall -g 100x30 -e sudo apt-get install -y ${BINARY}
 fi
