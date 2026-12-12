@@ -41,9 +41,9 @@ fetch() {
     --connect-timeout 30 --speed-limit 1024 --speed-time 60 "$@"
 }
 
-VERIFYONLY="no"
+TOR_BROWSER_VERIFY_ONLY="no"
 if [ $# -eq 1 ] && [ "$1" == "--verify-only" ]; then
-  VERIFYONLY="yes"
+  TOR_BROWSER_VERIFY_ONLY="yes"
 elif [ $# -ne 0 ]; then
   die "usage: ${0##*/} [--verify-only]"
 fi
@@ -55,7 +55,7 @@ case "$(uname -m)" in
 esac
 TOR_BROWSER_RELEASE_FEED_URL="https://aus1.torproject.org/torbrowser/update_3/release/download-${TOR_BROWSER_PLATFORM}.json"
 
-if [ "${VERIFYONLY}" == "no" ]; then
+if [ "${TOR_BROWSER_VERIFY_ONLY}" == "no" ]; then
   # One install at a time: a second click on the menu item must not
   # swap a fresh ${INSTALLDIR} out from under the first
   exec 9>/run/lock/install_torbrowser.lock
@@ -118,7 +118,7 @@ if [ "${SIGNER}" != "${TOR_BROWSER_KEY_FINGERPRINT}" ]; then
 fi
 echo "Good signature on Tor Browser ${TOR_BROWSER_VERSION} by ${TOR_BROWSER_KEY_FINGERPRINT}"
 
-if [ "${VERIFYONLY}" == "yes" ]; then
+if [ "${TOR_BROWSER_VERIFY_ONLY}" == "yes" ]; then
   exit 0
 fi
 
