@@ -21,7 +21,7 @@ Tested on an Ubuntu 24.04 host (kernel 6.8, AppArmor) with Docker 29.9.2, as roo
 | FUSE: sshfs and other FUSE filesystems | `--device /dev/fuse --cap-add SYS_ADMIN --security-opt apparmor=unconfined` | FUSE mounts. Root in the container can also mount other filesystems, and Docker's AppArmor profile is off |
 | FlatPak, VeraCrypt volumes | `--privileged` | every host device and capability, with no AppArmor or seccomp profile |
 
-Web browser tabs crashing? See [troubleshooting/WEB_BROWSERS.md](troubleshooting/WEB_BROWSERS.md).
+Web browsers or apps like Discord crashing often? The container could be short of shared memory: [troubleshooting/SHARED_MEMORY.md](troubleshooting/SHARED_MEMORY.md).
 
 ## Sound
 Passthrough for audio devices inside the container

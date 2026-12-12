@@ -1,9 +1,7 @@
 # Web browser tabs crash
 
-If web browser tabs crash, such as "Aw, Snap!" in Chrome, Chromium, Brave, Edge and Vivaldi, or "Gah. Your tab just crashed." in Firefox, give the container more shared memory:
+If web browser tabs crash often, such as Chrome's "Aw, Snap!" or Firefox's "Gah. Your tab just crashed.", the container could be short of shared memory. Give it more when you create the container:
 ```
 --shm-size 2g
 ```
-- **Why:** browsers share memory between their processes through `/dev/shm`, and Docker gives a container 64 MB of it.
-- **Check:** in a terminal in the desktop, `df -h /dev/shm` shows its size: `64M` by default, `2.0G` with `--shm-size 2g`.
-- Thanks to [jlesage](https://hub.docker.com/r/jlesage/firefox/#increasing-shared-memory-size).
+How to tell, why, and what we've seen: [SHARED_MEMORY.md](SHARED_MEMORY.md).
