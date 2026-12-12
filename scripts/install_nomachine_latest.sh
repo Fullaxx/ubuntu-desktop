@@ -33,9 +33,9 @@ fetch() {
     --connect-timeout 30 --speed-limit 1024 --speed-time 60 "$@"
 }
 
-VERIFYONLY="no"
+NOMACHINE_VERIFY_ONLY="no"
 if [ $# -eq 1 ] && [ "$1" == "--verify-only" ]; then
-  VERIFYONLY="yes"
+  NOMACHINE_VERIFY_ONLY="yes"
 elif [ $# -ne 0 ]; then
   die "usage: ${0##*/} [--verify-only]"
 fi
@@ -71,7 +71,7 @@ if [ "${DEBMD5}" != "${MD5}" ]; then
 fi
 echo "MD5 OK: NoMachine ${NOMACHINE_VERSION} (${MD5})"
 
-if [ "${VERIFYONLY}" == "yes" ]; then
+if [ "${NOMACHINE_VERIFY_ONLY}" == "yes" ]; then
   exit 0
 fi
 
